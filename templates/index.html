@@ -1,0 +1,22 @@
+{% extends "bootstrap/base.html" %}
+{% block title %}TOPページ{% endblock %}
+{% block content %}
+<div class="container">
+    <h1>ブログアプリケーション</h1>
+    <a href="/create" role="button"> 新規作成画面</a>
+    <a href="/logout" role="button"> ログアウト</a>
+    {% for post in posts %}
+    <article>
+    <h2>{{ post.title }}</h2> <!-- 投稿のタイトルを表示 -->
+    <a href="{{ url_for('update', id=post.id) }}" role="button">編集</a> <!-- 投稿の編集画面へのリンク。投稿IDを渡す -->
+    <form method="post" action="{{ url_for('delete', id=post.id) }}" style="display:inline;">  <!-- 投稿削除用フォーム。POSTメソッドで投稿IDを渡して削除処理を実行 -->
+        <input type="submit" value="削除"> <!-- 削除ボタン。クリックでフォーム送信し、該当投稿を削除 -->
+    </form>
+    <p>作成日時: {{ post.created_at }}</p>
+    <p>{{ post.body}}</p>
+</article>
+{% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+{% endblock %}
